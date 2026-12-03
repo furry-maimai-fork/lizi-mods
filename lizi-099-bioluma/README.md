@@ -10,7 +10,7 @@ LIZI 形态「生物荧光」的 Folium 搬运版：原版 HTML / WebGL 原样�
 - 依赖：Folium 1，Folia `>= 0.8.0`。
 - 背景：去掉形态自己的黑底（`mix-blend-mode: screen`），叠在 Folia 的背景上。
 
-> **注意**：LIZI 仓库没有 LICENSE，原版形态代码默认保留所有权利。这个搬运版只适合本地个人使用；没有上游作者授权前不要公开分发、上传仓库或提交到模组市场。桥接代码本身是 AGPL-3.0，但不改变原版代码的授权状态。
+> **授权**：LIZI 作者（woshi32s）已在 QQ 群明确同意：可以把 LIZI 形态做成 Folia 的插件/模组并在 GitHub 公开，标注来源即可；但不要提交到 Folia 官方模组市场。原版形态代码来自 https://github.com/woshi32s/liziair ，本模组保留来源与作者标注。
 
 ## 安装
 
@@ -20,7 +20,7 @@ LIZI 形态「生物荧光」的 Folium 搬运版：原版 HTML / WebGL 原样�
 
 | 来源 | 作者 / 维护者 | 许可证 | 地址 |
 | --- | --- | --- | --- |
-| LIZI / liziair 形态「生物荧光」（`public/stages/099-...`，原版代码） | woshi32s | 未声明（仓库没有 LICENSE） | https://github.com/woshi32s/liziair |
+| LIZI / liziair 形态「生物荧光」（`public/stages/099-...`，原版代码） | woshi32s | 未声明 LICENSE；作者授权公开使用（见上方授权说明） | https://github.com/woshi32s/liziair |
 | 本模组：Folium 搬运与宿主桥接 | furry-maimai-fork | AGPL-3.0 | https://github.com/furry-maimai-fork |
 
 本模组整体以 **GNU Affero General Public License v3.0** 发布，许可证全文见 [LICENSE](LICENSE)。

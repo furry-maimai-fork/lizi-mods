@@ -30,6 +30,111 @@
 
 预览图都是形态在 LIZI 里实际运行的截图（1280×720），直接取每个目录下的 `preview.jpg`。
 
+## 预览
+
+每个形态的预览图就是对应模组目录里的 `preview.jpg`（1280×720，形态实际运行截图）。
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="lizi-001-particles"><img src="lizi-001-particles/preview.jpg" width="360" alt="001 粒子歌词"></a><br>
+      <sub><b>001 粒子歌词</b><br><code>lizi-001-particles</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="lizi-002-starfield"><img src="lizi-002-starfield/preview.jpg" width="360" alt="002 星际歌词"></a><br>
+      <sub><b>002 星际歌词</b><br><code>lizi-002-starfield</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="lizi-010-embers"><img src="lizi-010-embers/preview.jpg" width="360" alt="010 余烬"></a><br>
+      <sub><b>010 余烬</b><br><code>lizi-010-embers</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="lizi-031-cube"><img src="lizi-031-cube/preview.jpg" width="360" alt="031 CSS 立方体"></a><br>
+      <sub><b>031 CSS 立方体</b><br><code>lizi-031-cube</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="lizi-067-etch"><img src="lizi-067-etch/preview.jpg" width="360" alt="067 电蚀刻痕"></a><br>
+      <sub><b>067 电蚀刻痕</b><br><code>lizi-067-etch</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="lizi-083-frost"><img src="lizi-083-frost/preview.jpg" width="360" alt="083 霜花结晶"></a><br>
+      <sub><b>083 霜花结晶</b><br><code>lizi-083-frost</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="lizi-099-bioluma"><img src="lizi-099-bioluma/preview.jpg" width="360" alt="099 生物荧光"></a><br>
+      <sub><b>099 生物荧光</b><br><code>lizi-099-bioluma</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="lizi-510-blockwall"><img src="lizi-510-blockwall/preview.jpg" width="360" alt="510 积木字墙"></a><br>
+      <sub><b>510 积木字墙</b><br><code>lizi-510-blockwall</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="lizi-542-thunderhead"><img src="lizi-542-thunderhead/preview.jpg" width="360" alt="542 雷暴云砧"></a><br>
+      <sub><b>542 雷暴云砧</b><br><code>lizi-542-thunderhead</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="lizi-552-rainpavilion"><img src="lizi-552-rainpavilion/preview.jpg" width="360" alt="552 烟雨江南"></a><br>
+      <sub><b>552 烟雨江南</b><br><code>lizi-552-rainpavilion</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="lizi-559-highway"><img src="lizi-559-highway/preview.jpg" width="360" alt="559 落日公路"></a><br>
+      <sub><b>559 落日公路</b><br><code>lizi-559-highway</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="lizi-561-popart"><img src="lizi-561-popart/preview.jpg" width="360" alt="561 波普网点"></a><br>
+      <sub><b>561 波普网点</b><br><code>lizi-561-popart</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="lizi-563-arcade"><img src="lizi-563-arcade/preview.jpg" width="360" alt="563 体素街机"></a><br>
+      <sub><b>563 体素街机</b><br><code>lizi-563-arcade</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="lizi-582-tunnel"><img src="lizi-582-tunnel/preview.jpg" width="360" alt="582 隧道远光"></a><br>
+      <sub><b>582 隧道远光</b><br><code>lizi-582-tunnel</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="lizi-604-noir"><img src="lizi-604-noir/preview.jpg" width="360" alt="604 黑色电影"></a><br>
+      <sub><b>604 黑色电影</b><br><code>lizi-604-noir</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="lizi-614-portal"><img src="lizi-614-portal/preview.jpg" width="360" alt="614 非欧传送门"></a><br>
+      <sub><b>614 非欧传送门</b><br><code>lizi-614-portal</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="lizi-617-underwater"><img src="lizi-617-underwater/preview.jpg" width="360" alt="617 水底教室"></a><br>
+      <sub><b>617 水底教室</b><br><code>lizi-617-underwater</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="lizi-621-overpass"><img src="lizi-621-overpass/preview.jpg" width="360" alt="621 末日高架"></a><br>
+      <sub><b>621 末日高架</b><br><code>lizi-621-overpass</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="lizi-628-paperflash"><img src="lizi-628-paperflash/preview.jpg" width="360" alt="628 纸页快闪（优化版）"></a><br>
+      <sub><b>628 纸页快闪（优化版）</b><br><code>lizi-628-paperflash</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="lizi-629-motionpath"><img src="lizi-629-motionpath/preview.jpg" width="360" alt="629 运动路径"></a><br>
+      <sub><b>629 运动路径</b><br><code>lizi-629-motionpath</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="lizi-631-startrack"><img src="lizi-631-startrack/preview.jpg" width="360" alt="631 星轨跟拍"></a><br>
+      <sub><b>631 星轨跟拍</b><br><code>lizi-631-startrack</code></sub>
+    </td>
+  </tr>
+</table>
+
 ## 安装
 
 1. 把整个模组目录（`mod.json` 所在目录）拖进 Folia 的模组面板，或复制到用户模组目录：

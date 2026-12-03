@@ -14,7 +14,7 @@ LIZI 形态「星轨跟拍」的 Folium 搬运版：原版 HTML / WebGL 原样�
 
 ## 安装
 
-把仓库根目录（`mod.json` 所在目录）拖进 Folia 的模组面板，或复制到用户模组目录。启用后在歌词样式 / 歌词动画里选择「星轨跟拍」。
+把模组文件夹 `lizi-631-startrack`（`mod.json` 所在的那一层）整个放进 Folia 的用户模组目录 `mods/`（Windows：`%APPDATA%\Folia\mods\`）。重载后在「设置 → 模组」里启用，再到歌词样式 / 歌词动画里选择「星轨跟拍」。
 
 ## 来源与许可
 

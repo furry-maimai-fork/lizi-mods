@@ -161,8 +161,8 @@
 
 桥接代码以 **GNU Affero General Public License v3.0** 发布（各目录 `LICENSE`）。
 
-> **上游授权**：LIZI 作者（woshi32s）已在 QQ 群（1132061192）明确同意：可以把 LIZI 形态做成 Folia 的插件/模组并在 GitHub 公开，**标注来源即可**；但**不要提交到 Folia 官方模组市场**。原版形态代码来自 https://github.com/woshi32s/liziair 。
+> **上游授权**：LIZI 作者（woshi32s）已在 QQ 群（1132061192）明确同意：可以把 LIZI 形态做成 Folia 的插件/模组并在 GitHub 公开，**标注来源即可**；并已同意上架 Folia 官方模组市场。原版形态代码来自 https://github.com/woshi32s/liziair 。
 >
-> LIZI 仓库本身没有 LICENSE 文件（`package.json` 写的是 MIT，README 又写仅限个人学习/非营利）。本仓库按作者本次授权公开：每个模组保留来源与作者标注，不上架官方市场；桥接代码仍以 AGPL-3.0 发布。
+> LIZI 仓库本身没有 LICENSE 文件（`package.json` 写的是 MIT，README 又写仅限个人学习/非营利）。本仓库按作者本次授权公开：每个模组保留来源与作者标注，可以提交到官方市场；桥接代码仍以 AGPL-3.0 发布。
 
 Copyright (C) 2026 furry-maimai-fork。

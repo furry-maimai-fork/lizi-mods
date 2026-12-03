@@ -10,7 +10,7 @@ LIZI 形态「烟雨江南」的 Folium 搬运版：原版 HTML / WebGL 原样�
 - 依赖：Folium 1，Folia `>= 0.8.0`。
 - 背景：去掉形态自己的黑底（`mix-blend-mode: screen`），叠在 Folia 的背景上。
 
-> **授权**：LIZI 作者（woshi32s）已在 QQ 群明确同意：可以把 LIZI 形态做成 Folia 的插件/模组并在 GitHub 公开，标注来源即可；但不要提交到 Folia 官方模组市场。原版形态代码来自 https://github.com/woshi32s/liziair ，本模组保留来源与作者标注。
+> **授权**：LIZI 作者（woshi32s）已在 QQ 群明确同意：可以把 LIZI 形态做成 Folia 的插件/模组并在 GitHub 公开，标注来源即可；并已同意上架 Folia 官方模组市场。原版形态代码来自 https://github.com/woshi32s/liziair ，本模组保留来源与作者标注。
 
 ## 安装
 

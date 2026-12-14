@@ -16,13 +16,13 @@ const DEFAULTS = {
 const SETTINGS = [
     {
         key: 'opacity', type: 'number', min: 0.2, max: 1, step: 0.01, defaultValue: DEFAULTS.opacity,
-        label: { 'zh-CN': '不透明度', en: 'Opacity' }, group: { 'zh-CN': '外观', en: 'Appearance' },
+        label: { 'zh-CN': '不透明度', 'zh-TW': '不透明度', en: 'Opacity', in: 'Opasitas', vi: 'Độ mờ' }, group: { 'zh-CN': '外观', 'zh-TW': '外觀', en: 'Appearance', in: 'Tampilan', vi: 'Giao diện' },
     },
     {
         key: 'accentColor', type: 'color', defaultValue: DEFAULTS.accentColor,
-        label: { 'zh-CN': '强调色', en: 'Accent color' },
-        description: { 'zh-CN': '形态用自己的强调色画歌词和光效；改这个会重新注入一次 init。', en: 'The stage uses this accent for lyrics and glow; changing it re-sends init.' },
-        group: { 'zh-CN': '外观', en: 'Appearance' },
+        label: { 'zh-CN': '强调色', 'zh-TW': '強調色', en: 'Accent color', in: 'Warna aksen', vi: 'Màu nhấn' },
+        description: { 'zh-CN': '形态用自己的强调色画歌词和光效；改这个会重新注入一次 init。', 'zh-TW': '形態用自己的強調色畫歌詞和光效；改這個會重新注入一次 init。', en: 'The stage uses this accent for lyrics and glow; changing it re-sends init.', in: 'Stage memakai aksen ini untuk lirik dan cahaya; mengubahnya mengirim ulang init.', vi: 'Stage dùng màu nhấn này cho lời và ánh sáng; đổi sẽ gửi lại init.' },
+        group: { 'zh-CN': '外观', 'zh-TW': '外觀', en: 'Appearance', in: 'Tampilan', vi: 'Giao diện' },
     },
 ];
 
@@ -68,11 +68,20 @@ const mountStage = (container, ctx) => {
     const linesOf = () => ctx.lines.map((line) => {
         const start = Number.isFinite(line.startTime) ? line.startTime : 0;
         const end = Number.isFinite(line.endTime) ? line.endTime : start + 3;
+        const text = line.fullText || '';
+        const ranges = colorRangesOf(text);
+        const chars = Array.from(text).map((ch, index) => {
+            let kc = '';
+            for (const range of ranges) {
+                if (range.startOffset <= index && range.endOffset > index) { kc = range.color; break; }
+            }
+            return kc ? { kc } : null;
+        });
         return {
             t: start,
             dur: Math.max(0.4, end - start),
-            text: line.fullText || '',
-            chars: null,
+            text,
+            chars,
         };
     });
 
@@ -122,6 +131,11 @@ const mountStage = (container, ctx) => {
         }
         frame.style.visibility = 'visible';
         const seconds = ctx.lyricTime.get();
+        try {
+            const lyricIndex = ctx.getLineIndex();
+            const currentLine = lyricIndex >= 0 ? ctx.lines[lyricIndex] : null;
+            send('kw', currentLine ? keywordPayloadOf(currentLine) : null);
+        } catch {}
         send('tick', { time: seconds, playing: !ctx.isPaused() });
 
         const bands = ctx.audio.getBands();
@@ -174,7 +188,7 @@ const mountStage = (container, ctx) => {
 export default function activate(folium) {
     folium.registries.visualizers.register({
         id: 'stage',
-        label: { 'zh-CN': '体素街机', en: 'Voxel Arcade' },
+        label: { 'zh-CN': '体素街机', 'zh-TW': '體素街機', en: 'Voxel Arcade', in: 'Arkade Voksel', vi: 'Arcade voxel' },
         order: 470,
         hostLayers: { background: false, subtitles: true },
         settings: SETTINGS,

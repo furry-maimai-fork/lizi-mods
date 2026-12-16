@@ -33,7 +33,7 @@ const hexToRgb = (hex) => {
     return [parseInt(value.slice(0, 2), 16), parseInt(value.slice(2, 4), 16), parseInt(value.slice(4, 6), 16)];
 };
 
-const mountStage = (container, ctx) => {
+const mountStage = (container, ctx, folium) => {
     const settingsOf = () => ({ ...DEFAULTS, ...(ctx.getSettings() || {}) });
     let settings = settingsOf();
 
@@ -45,7 +45,78 @@ const mountStage = (container, ctx) => {
     frame.setAttribute('scrolling', 'no');
     frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:transparent;';
     
-    const html = STAGE_HTML;;
+    const KEYWORD_HOOK_SCRIPT = `<script>(function () {
+        if (window.__foliaKeywordReady) return;
+        window.__foliaKeywordReady = true;
+        window.__foliaKw = null;
+        window.addEventListener('message', function (event) {
+            var data = event.data;
+            if (!data || data.__c100 !== 1 || data.type !== 'kw') return;
+            window.__foliaKw = data.payload || null;
+        });
+        var proto = window.CanvasRenderingContext2D && window.CanvasRenderingContext2D.prototype;
+        if (!proto || typeof proto.fillText !== 'function') return;
+        var original = proto.fillText;
+        function colorAt(kw, offset) {
+            for (var i = 0; i < kw.ranges.length; i++) {
+                var range = kw.ranges[i];
+                if (range.startOffset <= offset && range.endOffset > offset) return range.color;
+            }
+            return '';
+        }
+        proto.fillText = function (text, x, y, maxWidth) {
+            var kw = window.__foliaKw;
+            if (!kw || !kw.ranges || !kw.ranges.length || typeof text !== 'string' || !text) {
+                return original.call(this, text, x, y, maxWidth);
+            }
+            var value = String(text);
+            var saved = this.fillStyle;
+            try {
+                if (value === kw.text) {
+                    var chars = Array.from(value);
+                    var total = this.measureText(value).width;
+                    var align = this.textAlign;
+                    var cursor = align === 'center' ? x - total / 2 : (align === 'right' || align === 'end') ? x - total : x;
+                    for (var i = 0; i < chars.length; i++) {
+                        var color = colorAt(kw, i);
+                        if (color) this.fillStyle = color;
+                        original.call(this, chars[i], cursor, y);
+                        cursor += this.measureText(chars[i]).width;
+                    }
+                    return;
+                }
+                if (Array.from(value).length === 1) {
+                    var at = kw.text.indexOf(value);
+                    var single = at >= 0 ? colorAt(kw, at) : '';
+                    if (single) {
+                        this.fillStyle = single;
+                        original.call(this, text, x, y, maxWidth);
+                        return;
+                    }
+                }
+            } finally {
+                this.fillStyle = saved;
+            }
+            return original.call(this, text, x, y, maxWidth);
+        };
+    })();<\/script>`;
+
+    const colorRangesOf = (text) => {
+        const wordColors = Array.isArray(ctx.getTheme().wordColors) ? ctx.getTheme().wordColors : [];
+        if (!wordColors.length || !text) return [];
+        try {
+            return folium.lyrics.buildWordColorRanges(text, wordColors) || [];
+        } catch {
+            return [];
+        }
+    };
+
+    const keywordPayloadOf = (line) => {
+        const text = String(line && (line.fullText || line.text) || '');
+        return { text, ranges: colorRangesOf(text) };
+    };
+
+    const html = STAGE_HTML.replace('</head>', KEYWORD_HOOK_SCRIPT + '</head>');
     frame.srcdoc = html;
     root.appendChild(frame);
     container.appendChild(root);
@@ -192,6 +263,6 @@ export default function activate(folium) {
         order: 471,
         hostLayers: { background: false, subtitles: true },
         settings: SETTINGS,
-        mount: (container, ctx) => mountStage(container, ctx),
+        mount: (container, ctx) => mountStage(container, ctx, folium),
     });
 }
